@@ -42,6 +42,9 @@ function Navbar() {
             <li className="nav-item"><NavLink className="nav-link" to="/nosotros">Nosotros</NavLink></li>
             <li className="nav-item"><NavLink className="nav-link" to="/blogs">Blogs</NavLink></li>
             <li className="nav-item"><NavLink className="nav-link" to="/contacto">Contacto</NavLink></li>
+            {usuario && puedeComprar && (
+              <li className="nav-item"><NavLink className="nav-link" to="/mis-compras">Mis compras</NavLink></li>
+            )}
             {(esAdmin || esVendedor) && (
               <li className="nav-item">
                 <NavLink className="nav-link" to="/admin">

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { productosServicio } from '../../servicios/productosServicio'
 import { boletasServicio } from '../../servicios/boletasServicio'
 import { usuariosServicio } from '../../servicios/usuariosServicio'
+import { devolucionesServicio } from '../../servicios/devolucionesServicio'
 import { mensajeError } from '../../servicios/api'
 
 const STOCK_BAJO = 10
@@ -13,8 +14,13 @@ function Dashboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([productosServicio.listar(), boletasServicio.listar(), usuariosServicio.listar()])
-      .then(([productos, ordenes, usuarios]) => setDatos({ productos, ordenes, usuarios }))
+    Promise.all([
+      productosServicio.listar(),
+      boletasServicio.listar(),
+      usuariosServicio.listar(),
+      devolucionesServicio.listar(),
+    ])
+      .then(([productos, ordenes, usuarios, devoluciones]) => setDatos({ productos, ordenes, usuarios, devoluciones }))
       .catch((e) =>
         setError(e.response ? mensajeError(e, 'No se pudo cargar el resumen') : 'No se pudo conectar con el servidor')
       )
@@ -23,7 +29,8 @@ function Dashboard() {
   if (error) return <div className="alert alert-danger">{error}</div>
   if (!datos) return <p>Cargando resumen...</p>
 
-  const { productos, ordenes, usuarios } = datos
+  const { productos, ordenes, usuarios, devoluciones } = datos
+  const pendientes = devoluciones.filter((d) => d.estado === 'SOLICITADA').length
   const totalVendido = ordenes.reduce((acc, o) => acc + o.total, 0)
   const tarjetas = [
     { titulo: 'Productos', valor: productos.length, color: 'success', to: '/admin/productos' },
@@ -32,6 +39,7 @@ function Dashboard() {
     { titulo: 'Órdenes', valor: ordenes.length, color: 'primary', to: '/admin/ordenes' },
     { titulo: 'Total vendido', valor: `$${totalVendido.toLocaleString('es-CL')}`, color: 'dark', to: '/admin/ordenes' },
     { titulo: 'Usuarios', valor: usuarios.length, color: 'secondary', to: '/admin/usuarios' },
+    { titulo: 'Devoluciones pendientes', valor: pendientes, color: 'info', to: '/admin/devoluciones' },
   ]
   const recientes = ordenes.slice(0, 5)
 

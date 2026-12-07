@@ -22,6 +22,7 @@ import DetalleBlog from './paginas/tienda/DetalleBlog'
 import Categorias from './paginas/tienda/Categorias'
 import Categoria from './paginas/tienda/Categoria'
 import Ofertas from './paginas/tienda/Ofertas'
+import MisCompras from './paginas/tienda/MisCompras'
 import AdminLayout from './paginas/admin/AdminLayout'
 import AdminProductos from './paginas/admin/AdminProductos'
 import AdminProductoForm from './paginas/admin/AdminProductoForm'
@@ -31,6 +32,8 @@ import AdminOrdenDetalle from './paginas/admin/AdminOrdenDetalle'
 import AdminCategorias from './paginas/admin/AdminCategorias'
 import AdminUsuarios from './paginas/admin/AdminUsuarios'
 import AdminUsuarioForm from './paginas/admin/AdminUsuarioForm'
+import AdminDevoluciones from './paginas/admin/AdminDevoluciones'
+import AdminReportes from './paginas/admin/AdminReportes'
 
 const PANEL = ['ADMINISTRADOR', 'VENDEDOR']
 const SOLO_ADMIN = ['ADMINISTRADOR']
@@ -61,6 +64,7 @@ function App() {
               <Route path="/categorias" element={<Categorias />} />
               <Route path="/categoria/:nombre" element={<Categoria />} />
               <Route path="/ofertas" element={<Ofertas />} />
+              <Route path="/mis-compras" element={<RutaAdmin roles={COMPRAN}><MisCompras /></RutaAdmin>} />
 
               <Route path="/admin" element={<RutaAdmin roles={PANEL}><AdminLayout /></RutaAdmin>}>
                 <Route index element={<InicioAdmin />} />
@@ -73,6 +77,8 @@ function App() {
                   <Route path="productos/nuevo" element={<AdminProductoForm />} />
                   <Route path="productos/editar/:id" element={<AdminProductoForm />} />
                   <Route path="categorias" element={<AdminCategorias />} />
+                  <Route path="devoluciones" element={<AdminDevoluciones />} />
+                  <Route path="reportes" element={<AdminReportes />} />
                   <Route path="usuarios" element={<AdminUsuarios />} />
                   <Route path="usuarios/nuevo" element={<AdminUsuarioForm />} />
                   <Route path="usuarios/editar/:id" element={<AdminUsuarioForm />} />

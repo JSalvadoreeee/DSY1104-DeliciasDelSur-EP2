@@ -16,6 +16,7 @@ export default function PagoExitoso() {
       ) : (
         <p className="lead text-muted mt-3">Tu pedido ha sido procesado correctamente.</p>
       )}
+      <Link to="/mis-compras" className="btn btn-outline-success mt-3 me-2">Ver mis compras</Link>
       <Link to="/productos" className="btn btn-warning mt-3 fw-semibold">Volver a la Tienda</Link>
     </div>
   )

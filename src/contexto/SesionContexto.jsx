@@ -1,7 +1,14 @@
 // Sesión global: guarda el token JWT y los datos públicos del usuario, y los mantiene al recargar
 import { createContext, useContext, useEffect, useState } from 'react'
 import { autenticacionServicio } from '../servicios/autenticacionServicio'
-import { CLAVE_SESION, CLAVE_TOKEN, EVENTO_SESION_EXPIRADA, mensajeError } from '../servicios/api'
+import {
+  CLAVE_REFRESH,
+  CLAVE_SESION,
+  CLAVE_TOKEN,
+  EVENTO_SESION_EXPIRADA,
+  guardarTokens,
+  mensajeError,
+} from '../servicios/api'
 
 const SesionContexto = createContext(null)
 const ROLES = ['ADMINISTRADOR', 'VENDEDOR', 'CLIENTE']
@@ -36,6 +43,7 @@ export function SesionProvider({ children }) {
   const cerrarSesion = () => {
     localStorage.removeItem(CLAVE_SESION)
     localStorage.removeItem(CLAVE_TOKEN)
+    localStorage.removeItem(CLAVE_REFRESH)
     setUsuario(null)
   }
 
@@ -47,7 +55,7 @@ export function SesionProvider({ children }) {
 
   const abrirSesion = (respuesta) => {
     const sesion = datosSesion(respuesta)
-    localStorage.setItem(CLAVE_TOKEN, respuesta.token)
+    guardarTokens(respuesta)
     localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion))
     setUsuario(sesion)
     return sesion

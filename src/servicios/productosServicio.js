@@ -1,4 +1,4 @@
-// Servicio de productos: traduce la respuesta del backend a la forma que usan las pantallas
+// Servicio de productos (módulo catálogo del gateway, recurso articulos): traduce la respuesta del backend a la forma que usan las pantallas
 import api from './api'
 
 function adaptar(p) {
@@ -21,9 +21,9 @@ function adaptar(p) {
 }
 
 export const productosServicio = {
-  listar: (params) => api.get('/productos', { params }).then((r) => r.data.map(adaptar)),
-  obtener: (id) => api.get(`/productos/${id}`).then((r) => adaptar(r.data)),
-  crear: (datos) => api.post('/productos', datos).then((r) => adaptar(r.data)),
-  actualizar: (id, datos) => api.put(`/productos/${id}`, datos).then((r) => adaptar(r.data)),
-  eliminar: (id) => api.delete(`/productos/${id}`),
+  listar: (params) => api.get('/catalogo/articulos', { params }).then((r) => r.data.map(adaptar)),
+  obtener: (id) => api.get(`/catalogo/articulos/${id}`).then((r) => adaptar(r.data)),
+  crear: (datos) => api.post('/catalogo/articulos', datos).then((r) => adaptar(r.data)),
+  actualizar: (id, datos) => api.put(`/catalogo/articulos/${id}`, datos).then((r) => adaptar(r.data)),
+  eliminar: (id) => api.delete(`/catalogo/articulos/${id}`),
 }

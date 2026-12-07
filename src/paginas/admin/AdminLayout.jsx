@@ -7,7 +7,9 @@ const ENLACES = [
   { to: '/admin/productos', etiqueta: 'Productos', roles: ['ADMINISTRADOR', 'VENDEDOR'] },
   { to: '/admin/categorias', etiqueta: 'Categorías', roles: ['ADMINISTRADOR'] },
   { to: '/admin/ordenes', etiqueta: 'Órdenes', roles: ['ADMINISTRADOR', 'VENDEDOR'] },
+  { to: '/admin/devoluciones', etiqueta: 'Devoluciones', roles: ['ADMINISTRADOR'] },
   { to: '/admin/usuarios', etiqueta: 'Usuarios', roles: ['ADMINISTRADOR'] },
+  { to: '/admin/reportes', etiqueta: 'Reportes', roles: ['ADMINISTRADOR'] },
 ]
 
 function AdminLayout() {
