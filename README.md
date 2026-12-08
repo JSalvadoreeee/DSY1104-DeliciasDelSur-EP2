@@ -2,7 +2,7 @@
 
 Plataforma web de comercio electrónico y panel de administración para **Delicias del Sur**, tienda de productos artesanales y conservas del sur de Chile.
 
-Proyecto de **Evaluación Parcial 3** de **DSY1104 – Desarrollo Fullstack II** (DuocUC).
+Proyecto de **Evaluación Final Transversal (EFT)** de **DSY1104 – Desarrollo Fullstack II** (Duoc UC).
 
 ## Integrantes
 
@@ -25,3 +25,17 @@ El frontend **no se comunica directamente con el backend** (`8081`), sino exclus
 
 ```text
 Frontend React (5173) ---> API Gateway (8080 /delicias/v1) ---> Backend Spring Boot (8081 /api/v1) ---> MySQL (3306)
+```
+
+## Ejecución local
+
+```bash
+npm install
+npm run dev
+```
+
+## Pruebas unitarias y cobertura
+
+```bash
+npm test
+```
