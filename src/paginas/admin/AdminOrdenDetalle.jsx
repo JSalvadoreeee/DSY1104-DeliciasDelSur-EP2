@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { boletasServicio } from '../../servicios/boletasServicio'
 import { mensajeError } from '../../servicios/api'
+import { claseEstadoBoleta } from '../../utilidades/devoluciones'
 
 function AdminOrdenDetalle() {
   const { id } = useParams()
@@ -24,7 +25,8 @@ function AdminOrdenDetalle() {
       <Link to="/admin/ordenes" className="btn btn-outline-secondary btn-sm mb-3">Volver a órdenes</Link>
       <h2 className="mb-1">Orden N° {orden.id}</h2>
       <p className="text-muted">
-        {new Date(orden.fecha).toLocaleString('es-CL')} - <span className="badge bg-success">{orden.estado}</span>
+        {new Date(orden.fecha).toLocaleString('es-CL')} -{' '}
+        <span className={`badge ${claseEstadoBoleta(orden.estado)}`}>{orden.estado}</span>
       </p>
 
       <div className="card mb-3">
